@@ -3,20 +3,13 @@
   const peoples = window.MOZAIKA_PEOPLES || [];
   if (!grid || !peoples.length) return;
   const buttons = document.querySelectorAll('[data-filter]');
+  const count = document.querySelector('[data-atlas-count]');
   const preloadPortraits = matchMedia('(max-width: 760px)').matches && document.documentElement.classList.contains('site-loading');
-  const cards = new Map();
-  let currentFilter;
-
-  function render(filter = 'all') {
-    if (filter === currentFilter) return;
-    currentFilter = filter;
-    const visible = filter === 'all' ? peoples : peoples.filter(person => person.area === filter);
-    const nodes = visible.map((person, index) => {
-      if (!cards.has(person.slug)) {
-      const imageBase = person.image.replace(/-1024\.webp$/, '');
-      const mobileImage = imageBase.replace('assets/site-images-v1/people/', 'assets/home-mobile-v3/people/');
-      const template = document.createElement('template');
-      template.innerHTML = `
+  const template = document.createElement('template');
+  template.innerHTML = peoples.map((person, index) => {
+    const imageBase = person.image.replace(/-1024\.webp$/, '');
+    const mobileImage = imageBase.replace('assets/site-images-v1/people/', 'assets/home-mobile-v3/people/');
+    return `
         <a class="people-card motion-reveal tilt-card" href="peoples/${person.slug}.html" style="--motion-delay: ${Math.min(index * 30, 210)}ms">
           <span class="card-hover-art" aria-hidden="true" data-card-background-mobile="${person.cardBackgroundMobile}" style="--card-background: url('${person.cardBackground}'); --card-background-mobile: url('${person.cardBackgroundMobile}')"></span><figure class="card-portrait" aria-hidden="true">
             <picture>
@@ -31,19 +24,21 @@
           </div>
           <span class="card-link">Открыть страницу</span>
         </a>`;
-      cards.set(person.slug, template.content.firstElementChild);
-      }
-      const card = cards.get(person.slug);
-      return card;
-    });
+  }).join('');
+  const cards = Array.from(template.content.children);
+  let currentFilter;
+
+  function render(filter = 'all') {
+    if (filter === currentFilter) return;
+    currentFilter = filter;
+    const visible = filter === 'all' ? cards : cards.filter((_, index) => peoples[index].area === filter);
     // Retain decoded images when changing filters.
-    grid.replaceChildren(...nodes);
+    grid.replaceChildren(...visible);
     buttons.forEach(button => {
       const active = button.dataset.filter === filter;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    const count = document.querySelector('[data-atlas-count]');
     if (count) count.textContent = `Показано ${visible.length} из ${peoples.length} народов`;
   }
 

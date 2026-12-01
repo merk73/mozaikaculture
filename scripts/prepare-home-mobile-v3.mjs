@@ -2,11 +2,13 @@
 import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { pastEventImages, upcomingEvents } from '../data/home-events.mjs';
 const sharp = createRequire(import.meta.url)('sharp');
 const output = 'assets/home-mobile-v3';
 const previous = JSON.parse(await readFile('assets/home-mobile-v1/manifest.json','utf8'));
 const backgrounds = JSON.parse(await readFile('assets/atlas-backgrounds-v1/manifest.json','utf8')).entries;
-const jobs = Object.keys(previous).map(source => {
+const originals = new Set([...Object.keys(previous), ...pastEventImages]);
+const jobs = Array.from(originals, source => {
   let widths = [400,720], quality = 48;
   if(source.includes('/people/')) { widths=[256,384,512]; quality=42; }
   else if(source.includes('hero-landscape')) { widths=[896]; quality=40; }
@@ -18,10 +20,8 @@ const jobs = Object.keys(previous).map(source => {
 });
 jobs.push({source:'assets/hero-nanai-portrait.png',base:'hero-nanai-portrait',widths:[576,768],quality:42});
 for(const entry of backgrounds) jobs.push({source:entry.desktop.src,base:`atlas-backgrounds/${entry.slug}`,widths:[256],quality:35});
-for(const slug of ['ethnocode-unity','wind-trail','voices-of-earth','northern-patterns']) {
-  const { readdir } = await import('node:fs/promises');
-  const files=(await readdir('assets/events/upcoming')).filter(file=>file.startsWith(slug+'-')).sort((a,b)=>parseInt(b.match(/-(\d+)/)[1])-parseInt(a.match(/-(\d+)/)[1]));
-  jobs.push({source:`assets/events/upcoming/${files[0]}`,base:`upcoming/${slug}`,widths:[240,384],quality:55});
+for (const { id, poster } of upcomingEvents) {
+  jobs.push({ source: `assets/events/upcoming/${id}-${poster.width}.webp`, base: `upcoming/${id}`, widths: [240, 384], quality: 55 });
 }
 const manifest={};
 for(let i=0;i<jobs.length;i+=4) await Promise.all(jobs.slice(i,i+4).map(async job=>{

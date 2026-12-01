@@ -2,12 +2,12 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateHomeData } from './scripts/generate-home-data.mjs';
 import { optimizeBrowserAssets } from './scripts/optimize-browser-assets.mjs';
+import { renderHome } from './scripts/render-home.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
 
 const files = [
-  "index.html",
   "quiz.html",
   "gallery.html",
   "site.webmanifest",
@@ -44,6 +44,7 @@ const optionalFiles = ["_headers", "_redirects", ".nojekyll"];
 await generateHomeData();
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
+await writeFile(path.join(dist, "index.html"), await renderHome(), "utf8");
 
 for (const file of files) {
   await cp(path.join(root, file), path.join(dist, file));

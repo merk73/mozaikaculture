@@ -3,13 +3,14 @@
 import { readFile, writeFile, readdir, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { pastEventImages } from '../data/home-events.mjs';
 const sharp = createRequire(import.meta.url)('sharp');
 const output = 'assets/site-images-v1';
 const files = ['index.html', 'gallery.html', 'quiz.html', 'content.js', 'far-east-peoples.js', 'styles.css', 'home.css', 'home-interactions.css', 'gallery.css', 'quiz.css', 'person.css', 'article.css'];
 for (const directory of ['articles', 'peoples']) {
   for (const name of await readdir(directory)) if (name.endsWith('.html')) files.push(`${directory}/${name}`);
 }
-const sources = new Set();
+const sources = new Set(pastEventImages);
 // Keep original references available after markup has switched to WebP.
 try {
   Object.keys(JSON.parse(await readFile(`${output}/manifest.json`, 'utf8'))).forEach(source => sources.add(source));

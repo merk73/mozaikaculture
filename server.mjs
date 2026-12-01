@@ -3,8 +3,11 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderHome } from "./scripts/render-home.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+const homePath = join(root, "index.html");
+const homePage = Buffer.from(await renderHome());
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || "0.0.0.0";
 
@@ -45,26 +48,29 @@ async function handleStatic(request, response) {
       fileStat = await stat(filePath);
     }
 
+    const generatedHome = filePath === homePath ? homePage : null;
+    const size = generatedHome?.length ?? fileStat.size;
+
     const headers = {
       "Content-Type": mimeTypes[extname(filePath).toLowerCase()] || "application/octet-stream",
       "Accept-Ranges": "bytes",
-      "Content-Length": fileStat.size,
+      "Content-Length": size,
     };
     let start = 0;
-    let end = fileStat.size - 1;
+    let end = size - 1;
     let status = 200;
     if (request.headers.range && request.method === "GET") {
       const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range);
       if (match && (match[1] || match[2])) {
-        start = match[1] ? Number(match[1]) : Math.max(0, fileStat.size - Number(match[2]));
+        start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
         end = match[1] && match[2] ? Math.min(Number(match[2]), end) : end;
-        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= fileStat.size) {
-          response.writeHead(416, { "Content-Range": `bytes */${fileStat.size}` });
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size) {
+          response.writeHead(416, { "Content-Range": `bytes */${size}` });
           response.end();
           return;
         }
         status = 206;
-        headers["Content-Range"] = `bytes ${start}-${end}/${fileStat.size}`;
+        headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
         headers["Content-Length"] = end - start + 1;
       }
     }
@@ -72,6 +78,11 @@ async function handleStatic(request, response) {
 
     if (request.method === "HEAD") {
       response.end();
+      return;
+    }
+
+    if (generatedHome) {
+      response.end(status === 206 ? generatedHome.subarray(start, end + 1) : generatedHome);
       return;
     }
 
