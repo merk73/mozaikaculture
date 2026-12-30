@@ -1,46 +1,25 @@
-/* Shared rhythm for the homepage, including the new event programme. */
+/* Shared rhythm for the homepage. */
 .home-page main .people-card.soft-enter { opacity: 0; transform: translateY(12px); transition: opacity 520ms ease, transform 600ms cubic-bezier(.22,1,.36,1), border-color 220ms ease; transition-delay: var(--enter-delay,0ms); }
 .home-page main .people-card.soft-enter:is(.soft-entered,:focus-within) { opacity: 1; transform: none; }
 @media(prefers-reduced-motion:reduce) { .home-page main .people-card.soft-enter { opacity: 1; transform: none; } }
 .home-page { font-family: var(--font-body); }
 .home-page .hero-landscape { display: none; }
-.home-page :is(.statement-copy h2, .section-head h2, .materials-copy h2, .partners h2, .upcoming-heading h2) {
+.home-page :is(.statement-copy h2, .section-head h2, .materials-copy h2, .partners h2) {
   margin-top: 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.12;
   letter-spacing: -.04em; text-wrap: balance;
 }
-.home-page :is(.section-head, .upcoming-heading) > p:not(.overline) {
+.home-page .section-head > p:not(.overline) {
   max-width: 65ch; color: var(--muted); font-size: clamp(16px, 1.4vw, 18px); line-height: 1.65;
 }
 .home-page .overline { font-weight: 700; }
 .home-page :is(.button, .filter-button, .event-expand, .event-close) { font-family: inherit; }
-.home-page :is(.people-card, .event-card, .upcoming-card, .materials-preview) { border-radius: var(--radius-card); }
+.home-page :is(.people-card, .event-card, .materials-preview) { border-radius: var(--radius-card); }
 .home-page :is(a,button,input,textarea):focus-visible { outline: 2px solid #ff7882; outline-offset: 4px; }
-.home-page :is(.statement, .atlas, .events, .partners, .upcoming-events) { padding-block: clamp(56px, 6.6vw, 96px); }
+.home-page :is(.statement, .atlas, .events, .partners) { padding-block: clamp(56px, 6.6vw, 96px); }
 .home-page .atlas .section-head { display: block; }
+.home-page .statement { padding-block: clamp(36px, 4.5vw, 64px); }
 .home-page .statement-copy { gap: 24px 48px; }
 .home-page .events-intro { margin-bottom: 32px; }
-.home-page .upcoming-events { padding-inline: clamp(20px, 4.4vw, 64px); background: var(--near); }
-.home-page .upcoming-heading { margin-bottom: 36px; }
-.home-page .upcoming-heading h2 { margin-bottom: 0; }
-.home-page .upcoming-archive { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; color: var(--text); text-decoration: none; font-size: 14px; }
-.home-page .upcoming-archive:hover { text-decoration: underline; text-underline-offset: 4px; }
-.home-page .upcoming-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.home-page .upcoming-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.home-page .upcoming-poster { display: block; position: relative; overflow: hidden; background: #efeeea; }
-.home-page .upcoming-poster img { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: contain; }
-.home-page #upcoming-ethnocode-unity .upcoming-poster img { aspect-ratio: auto; }
-.home-page .upcoming-poster-link {
-  position: absolute; bottom: 14px; right: 14px; left: 14px; display: flex; align-items: center;
-  justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 14px;
-  border: 1px solid #ffffff26; border-radius: 16px; color: #fff; background: #090909ee;
-  font-size: 13px; line-height: 1.4;
-}
-.home-page .upcoming-poster-link svg { flex: 0 0 18px; width: 18px; height: 18px; }
-.home-page .upcoming-copy { padding: 24px; }
-.home-page .upcoming-date { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin: 0 0 16px; color: var(--red); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.home-page .upcoming-copy h3 { margin: 0; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
-.home-page .upcoming-description { margin: 16px 0 0; color: var(--text); font-size: 15px; line-height: 1.55; }
-.home-page .upcoming-place { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.55; }
 /* Photographs fade after decode, without a second reveal on their container. */
 .home-page :is(.atlas .card-portrait, .event-cover, .event-photo, .materials-preview) img.media-image {
   transition: opacity 380ms ease, transform 540ms var(--ease-soft);
@@ -55,7 +34,6 @@
 .home-page .atlas-quiz-cta.is-media-near { background-image: linear-gradient(90deg, #000b, #0005 65%, #0003), url('assets/site-images-v1/quiz-landscape-1254.webp'); }
 .home-page .events .event-cover::after { background-image: linear-gradient(180deg,#00000008 15%,#00000055 50%,#00000070 100%); }
 .home-page .events .event-card.is-media-near .event-cover::after { background-image: linear-gradient(180deg,#00000008 15%,#00000055 50%,#00000070 100%), url('assets/site-images-v1/events/card-overlay-1225.webp'); }
-@media (max-width: 1199px) { .home-page .upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 @media (max-width: 760px) {
   /* Portrait, title and description share the cover; actions follow below. */
   /* Safari's browser chrome samples the page canvas, rather than theme-color
@@ -125,15 +103,6 @@
   .home-page .atlas .people-card::before {
     background-image: linear-gradient(180deg, transparent 25%, #03030355 48%, #030303f2 100%), url('assets/home-mobile-v3/events/card-overlay-384.webp');
   }
-  .home-page .upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .home-page .upcoming-card { border-radius: 20px; }
-  .home-page .upcoming-copy { padding: 16px 12px; }
-  .home-page .upcoming-heading { margin-bottom: 28px; }
-  .home-page .upcoming-poster-link { right: 8px; bottom: 8px; left: auto; width: 36px; min-height: 36px; padding: 8px; border-radius: 50%; font-size: 0; gap: 0; justify-content: center; }
-  .home-page .upcoming-copy h3 { font-size: clamp(18px, 4.8vw, 26px); overflow-wrap: anywhere; }
-  .home-page .upcoming-date { flex-direction: column; align-items: flex-start; margin-bottom: 12px; font-size: 12px; }
-  .home-page .upcoming-description { margin-top: 12px; font-size: 13px; line-height: 1.5; }
-  .home-page .upcoming-place { margin-top: 16px; padding-top: 12px; font-size: 12px; overflow-wrap: anywhere; }
   .home-page .atlas-quiz-cta.is-media-near { background-image: linear-gradient(90deg,#000b,#0005 65%,#0003),url('assets/home-mobile-v3/quiz-landscape-640.webp'); }
   .home-page .events .event-card.is-media-near .event-cover::after { background-image: linear-gradient(180deg,#00000008 15%,#00000055 50%,#00000070 100%),url('assets/home-mobile-v3/events/card-overlay-384.webp'); }
 }

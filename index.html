@@ -29,7 +29,7 @@
       <link rel="stylesheet" href="site-shell.css?v=20261002-polish-1" />
     <link rel="stylesheet" href="site-motion.css?v=20261009-motion-1" />
     <link rel="stylesheet" href="home-interactions.css?v=20261009-motion-4" />
-    <link rel="stylesheet" href="home-polish.css?v=20261009-motion-1" />
+    <link rel="stylesheet" href="home-polish.css?v=archive-1" />
   </head>
   <body class="home-page site-refresh">
     <div class="site-loader" role="status" aria-live="polite"><div class="site-loader-surface"></div><div class="site-loader-content"><img src="assets/logo-mozaika.svg" alt="Мозаика культур" width="190" /><p>Загружаем сайт</p></div></div>
@@ -45,7 +45,7 @@
       <nav class="main-nav" id="site-navigation" aria-label="Навигация">
         <a href="#atlas">Атлас</a>
         <a href="articles/origins-far-east.html">Статьи</a>
-        <a href="#upcoming-events">Мероприятия</a>
+        <a href="#events">Мероприятия</a>
         <a href="gallery.html">Галерея</a>
         <a href="#materials">Наклейки</a>
         <a href="#feedback">Связь</a>
@@ -99,10 +99,6 @@
         </div>
       </section>
 
-      <div class="culture-divider" aria-hidden="true">
-        <picture class="responsive-media"><source media="(max-width: 760px)" type="image/webp" srcset="assets/home-mobile-v3/culture-divider-final-320.webp 320w, assets/home-mobile-v3/culture-divider-final-640.webp 640w" sizes="160vw" /><source type="image/webp" srcset="assets/site-images-v1/culture-divider-final-480.webp 480w, assets/site-images-v1/culture-divider-final-960.webp 960w, assets/site-images-v1/culture-divider-final-1600.webp 1600w" sizes="160vw" /><img src="assets/site-images-v1/culture-divider-final-1600.webp" data-original-src="assets/culture-divider-final.png" alt="" width="1672" height="478" loading="lazy" decoding="async" /></picture>
-      </div>
-
       <section class="atlas" id="atlas" aria-labelledby="atlas-title">
         <div class="section-shell">
           <div class="section-head">
@@ -126,19 +122,9 @@
         </div>
       </section>
 
-
-      <section class="upcoming-events" id="upcoming-events" aria-labelledby="upcoming-title">
-        <div class="section-shell">
-          <div class="upcoming-heading"><h2 id="upcoming-title">Афиша 2026</h2><a class="upcoming-archive" href="#events">Прошедшие мероприятия <span aria-hidden="true">↓</span></a></div>
-          <div class="upcoming-grid">
-            <!-- home:upcoming-events -->
-          </div>
-        </div>
-      </section>
-
       <section class="events" id="events" aria-labelledby="events-title">
         <div class="section-shell">
-          <div class="events-intro">
+          <div class="events-intro" id="upcoming-events">
             <!-- home:poster-fan -->
             <div class="section-head compact">
               <h2 id="events-title">Прошедшие мероприятия</h2>

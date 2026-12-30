@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { pastEvents, upcomingEvents } from '../data/home-events.mjs';
+import { pastEvents } from '../data/home-events.mjs';
 
 const root = new URL('../', import.meta.url);
 const mobileMedia = '(max-width: 760px)';
@@ -23,20 +23,6 @@ function srcset(manifest, path, version = '') {
 
 function imageSource(variants, sizes, media = '') {
   return `<source${media ? ` media="${media}"` : ''} type="image/webp" srcset="${escapeHtml(variants)}" sizes="${sizes}" />`;
-}
-
-function upcomingCard(event, mobileImages) {
-  const { width, height, alt, original, version } = event.poster;
-  const base = eventAsset(`upcoming/${event.id}`);
-  const src = `${base}-${width}.webp`;
-  const query = version ? `?v=${version}` : '';
-  const variants = `${base}-320.webp${query} 320w, ${src}${query} ${width}w`;
-  const href = original ? eventAsset(`upcoming/${original}`) : src;
-
-  return `<article class="upcoming-card" id="upcoming-${escapeHtml(event.id)}">
-    <a class="upcoming-poster" href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="Открыть афишу «${escapeHtml(event.title)}» (в новой вкладке)"><picture>${imageSource(srcset(mobileImages, src, query), upcomingSizes, mobileMedia)}<img src="${escapeHtml(src + query)}" srcset="${escapeHtml(variants)}" sizes="(min-width: 1200px) 280px, (min-width: 761px) 44vw, ${upcomingSizes}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" ${lazyImage} /></picture><span class="upcoming-poster-link">Открыть афишу ${arrow()}</span></a>
-    <div class="upcoming-copy"><p class="upcoming-date"><time datetime="${escapeHtml(event.startsAt)}">${escapeHtml(event.date)}</time><span>${escapeHtml(event.time)}</span></p><h3>${escapeHtml(event.title)}</h3><p class="upcoming-description">${escapeHtml(event.description)}</p><p class="upcoming-place">${escapeHtml(event.place)}</p></div>
-  </article>`;
 }
 
 function eventPicture(media, images, frame) {
@@ -139,7 +125,6 @@ export async function renderHome() {
   ]);
   const images = { desktop, mobile };
   const sections = {
-    'upcoming-events': upcomingEvents.map(event => upcomingCard(event, mobile)).join('\n'),
     'poster-fan': posterFan(pastEvents.slice(-6), images),
     'past-events': pastEvents.map(event => pastCard(event, images)).join('\n'),
   };
